@@ -40,4 +40,7 @@ npm run typecheck
 npm test
 npm run build
 npm run seed
+npm run smoke
 ```
+
+`npm run smoke` expects the app at `127.0.0.1:4047` and Google Chrome at `/usr/bin/google-chrome` (override with `CHROME_BIN`). It creates isolated temporary records, verifies persistence across reloads, then removes only those smoke-test records.

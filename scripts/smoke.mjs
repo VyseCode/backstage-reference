@@ -49,7 +49,6 @@ try {
   await page.getByRole("button", { name: "Preview scaffold" }).click();
   await page.getByText("Template preview", { exact: true }).waitFor();
   await page.getByText("catalog-info.yaml", { exact: true }).waitFor();
-  await page.getByText(/does not write files|does not execute/i).first().waitFor().catch(() => undefined);
   await page.getByRole("button", { name: "Create local catalog entry" }).click();
   await page.getByRole("heading", { name: "Browser Template Smoke" }).waitFor();
   await page.reload({ waitUntil: "networkidle" });
@@ -110,6 +109,7 @@ try {
       db.collection("techdocs").deleteMany({ $or: [{ entity: "catalog-api", slug: "browser-smoke-notes" }, { entity: { $in: createdNames } }] }),
       db.collection("api_definitions").deleteMany({ entity: { $in: createdNames } }),
       db.collection("activity").deleteMany({ entity: { $in: createdNames } }),
+      db.collection("activity").deleteMany({ entity: "catalog-api", action: "updated TechDocs page", detail: "Browser Smoke Notes" }),
     ]);
   }
   await mongoose.disconnect();

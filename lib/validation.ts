@@ -17,7 +17,17 @@ export const entityCreateSchema = z.object({
   createdFrom: z.string().max(56).optional(),
 });
 
-export const entityUpdateSchema = entityCreateSchema.omit({ name: true, createdFrom: true }).partial().refine(
+export const entityUpdateSchema = z.object({
+  kind: z.enum(["Component", "API", "System", "Resource"]).optional(),
+  title: z.string().trim().min(2).max(80).optional(),
+  description: z.string().trim().max(500).optional(),
+  owner: ownerRef.optional(),
+  lifecycle: z.enum(["production", "experimental", "deprecated"]).optional(),
+  tags: z.array(z.string().trim().min(1).max(32)).max(12).optional(),
+  system: slug.optional(),
+  dependsOn: z.array(slug).max(20).optional(),
+  repoUrl: z.string().trim().max(240).optional(),
+}).refine(
   (value) => Object.values(value).some((field) => field !== undefined),
   "Provide at least one field to update.",
 );
